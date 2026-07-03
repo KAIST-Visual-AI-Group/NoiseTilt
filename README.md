@@ -34,24 +34,23 @@ serve as a noise-compatible perturbation. The whitening operator maps the reward
 gradient to a noise-compatible direction. The guided injected noise then mixes
 the whitened direction with unbiased stochasticity:
 
-$$
-\tilde{\epsilon}_t
-=
+```math
+\tilde{\epsilon}_t =
 \sqrt{\rho}\,
 \mathcal{W}\!\left(\nabla_{x_t} r(\hat{x}_{0|t})\right)
 +
 \sqrt{1-\rho}\,\epsilon_t,
 \qquad
 \epsilon_t \sim \mathcal{N}(0,I).
-$$
+```
 
-$$
+```math
 x_{t-\Delta t}
 =
 \mu_\theta(x_t,t)
 +
 \sigma_t \tilde{\epsilon}_t.
-$$
+```
 
 Here $\rho$ controls the guidance strength. The reverse-kernel structure keeps
 the same base mean and nominal noise scale $\sigma_t$, while the whitening
